@@ -25,8 +25,8 @@ export const getUserBooks = async (req, res) => {
             status: 'error',
             message: err.message,
         });
-    }
-}
+    };
+};
 
 export const addUserBooks = async (req, res) => {
     try {
@@ -58,8 +58,7 @@ export const addUserBooks = async (req, res) => {
             data: {
                 books: user.books,
             },
-        }
-        );
+        });
 
     } catch (err) {
 
@@ -79,7 +78,7 @@ export const updateUserBooks = async (req, res) => {
                 _id: req.user.id,
                 'books.bookId': bookId,
 
-             }, 
+            }, 
             { 
                 $set: { 
                     'books.$.readPage':  readPage,
